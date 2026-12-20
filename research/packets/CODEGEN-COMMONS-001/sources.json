@@ -1,0 +1,184 @@
+{
+  "schema": "alex.codegen-precedents/v1",
+  "id": "CODEGEN-COMMONS-001",
+  "created": "2026-12-20",
+  "classification": "RESEARCH_SOURCE_CATALOG",
+  "disposition": "available-for-task-scoped-evaluation",
+  "authority": "none",
+  "source_cut": "URLs verified selectively in public repository/web discovery on 2026-12-20; exact upstream commit SHAs and license files not independently pinned in this packet",
+  "source_intake": "project descriptions and public technical docs; no upstream code executed, vendored or tested",
+  "sources": [
+    {
+      "id": "smelt",
+      "name": "Bombatomica64/smelt",
+      "url": "https://github.com/Bombatomica64/smelt",
+      "mechanism": "TS/Python to Rust via typed HIR and MIR; translated tests, diagnostic and erasure accounting",
+      "role": "architectural reference",
+      "caution": "study before copying; verify GPL obligations",
+      "source_revision": null,
+      "license_verified": false,
+      "executable_adoption": false
+    },
+    {
+      "id": "ts-to-rust",
+      "name": "HoodieCollin/typescript-to-rust",
+      "url": "https://github.com/HoodieCollin/typescript-to-rust",
+      "mechanism": "strict TypeScript subset to Rust; Oxc, ownership-aware lowering, cargo validation",
+      "role": "candidate code seed",
+      "caution": "pin exact revision; license audit first",
+      "source_revision": null,
+      "license_verified": false,
+      "executable_adoption": false
+    },
+    {
+      "id": "oxc",
+      "name": "oxc-project/oxc",
+      "url": "https://github.com/oxc-project/oxc",
+      "mechanism": "Rust JS/TS parsing, semantics, transform/resolution",
+      "role": "parser candidate",
+      "caution": "add pinned dependency only after tests",
+      "source_revision": null,
+      "license_verified": false,
+      "executable_adoption": false
+    },
+    {
+      "id": "ast-grep",
+      "name": "ast-grep/ast-grep",
+      "url": "https://github.com/ast-grep/ast-grep",
+      "mechanism": "structural patterns and declarative source rewrites",
+      "role": "rewrite candidate",
+      "caution": "test scope, rule precedence, formatting",
+      "source_revision": null,
+      "license_verified": false,
+      "executable_adoption": false
+    },
+    {
+      "id": "quicktype",
+      "name": "glideapps/quicktype",
+      "url": "https://github.com/glideapps/quicktype",
+      "mechanism": "typed schema to multi-language code generation",
+      "role": "renderer-pattern precedent",
+      "caution": "do not mistake inferred schema for behavioral semantics",
+      "source_revision": null,
+      "license_verified": false,
+      "executable_adoption": false
+    },
+    {
+      "id": "openrewrite",
+      "name": "openrewrite/rewrite",
+      "url": "https://github.com/openrewrite/rewrite",
+      "mechanism": "reproducible versioned semantic refactoring recipes",
+      "role": "recipe/provenance precedent",
+      "caution": "audit per-component licenses",
+      "source_revision": null,
+      "license_verified": false,
+      "executable_adoption": false
+    },
+    {
+      "id": "coccinelle",
+      "name": "coccinelle/coccinelle",
+      "url": "https://github.com/coccinelle/coccinelle",
+      "mechanism": "semantic patches and code transformation",
+      "role": "language-design precedent",
+      "caution": "GPL constraints; prefer independent reimplementation of ideas",
+      "source_revision": null,
+      "license_verified": false,
+      "executable_adoption": false
+    },
+    {
+      "id": "egg",
+      "name": "egraphs-good/egg",
+      "url": "https://github.com/egraphs-good/egg",
+      "mechanism": "equality saturation and explicit cost-based extraction",
+      "role": "phase-two optimization precedent",
+      "caution": "equivalence only under declared semantics",
+      "source_revision": null,
+      "license_verified": false,
+      "executable_adoption": false
+    },
+    {
+      "id": "egglog",
+      "name": "egraphs-good/egglog",
+      "url": "https://github.com/egraphs-good/egglog",
+      "mechanism": "relational/e-graph rule engine for analyses and optimization",
+      "role": "phase-two search precedent",
+      "caution": "bounded search, deterministic tie-breaking",
+      "source_revision": null,
+      "license_verified": false,
+      "executable_adoption": false
+    },
+    {
+      "id": "rosette",
+      "name": "emina/rosette",
+      "url": "https://github.com/emina/rosette",
+      "mechanism": "solver-aided program synthesis and constraints",
+      "role": "phase-two synthesis precedent",
+      "caution": "solver settings and proof scope recorded",
+      "source_revision": null,
+      "license_verified": false,
+      "executable_adoption": false
+    },
+    {
+      "id": "k-framework",
+      "name": "runtimeverification/k",
+      "url": "https://github.com/runtimeverification/k",
+      "mechanism": "executable language semantics and formal verification",
+      "role": "formal-semantics precedent",
+      "caution": "do not claim formal proof without formal model",
+      "source_revision": null,
+      "license_verified": false,
+      "executable_adoption": false
+    },
+    {
+      "id": "universal-transpiler",
+      "name": "jarble/transpiler",
+      "url": "https://github.com/jarble/transpiler",
+      "mechanism": "historical universal source translation attempt",
+      "role": "counterexample",
+      "caution": "unmaintained; do not use as trusted translator",
+      "source_revision": null,
+      "license_verified": false,
+      "executable_adoption": false
+    }
+  ],
+  "routing": {
+    "ALEX": "evidence paths, source/claim/rights trace, counterexamples, research packet",
+    "LOADOUT": "select smallest relevant compiler/rewrite/verification tools; never grant effects from availability",
+    "3rdi": "observer-specific input/output projection; preserve source vs derived view and re-interpretation history",
+    "Dogram": "deterministic rule ordering, rewrite/extraction experiments, canonical receipts",
+    "NationalTreasure": "case-local puzzle/code-generation experiments with falsifying specimens",
+    "FreeGraph": "optional provenance roads; no source-of-truth role",
+    "metaCARP": "possible instrument to invoke approved rules; not auto-binding"
+  },
+  "trial": {
+    "name": "strict-js-ts-to-rust-001",
+    "inputs": [
+      "pure functions",
+      "numbers, booleans, strings",
+      "arrays, records, enums",
+      "bounded loops and conditionals"
+    ],
+    "refusals": [
+      "dynamic prototype mutation",
+      "eval or Function constructors",
+      "ambient network or filesystem calls",
+      "undeclared implicit conversions or ownership"
+    ],
+    "proof": "declared differential fixtures only; not universal JavaScript/Rust semantic equivalence",
+    "receipt_fields": [
+      "source_sha256",
+      "dialect_policy_id",
+      "parser_name_version",
+      "canonical_ir_sha256",
+      "ruleset_id_sha256",
+      "selected_rules_in_order",
+      "unlowered_and_erased_constructs",
+      "rustfmt_version",
+      "rust_toolchain_version",
+      "node_version",
+      "test_case_observations",
+      "comparison_disposition",
+      "output_sha256"
+    ]
+  }
+}
