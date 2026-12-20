@@ -204,3 +204,7 @@ Before finishing, confirm:
 | `DIALOGIC TRACE` | Ask a reachable living source a discriminating question after ALEX has formed and pressured a precise model; preserve the response as testimony plus a model delta, never as retroactive proof |
 
 For DIALOGIC TRACE, read [references/modes/dialogic-trace.md](references/modes/dialogic-trace.md). Prefer PRESSURE before contact so the question can discriminate between explicit live models.
+
+## Optional deterministic code-writing precedents
+
+When the inquiry concerns deterministic code generation, transpilation, structural rewriting, synthesis, or compiler equivalence, consult the [CODEGEN-COMMONS-001 source dossier](../../research/packets/CODEGEN-COMMONS-001/DOSSIER.md) and its [machine-readable source catalog](../../research/packets/CODEGEN-COMMONS-001/sources.json). This is **public research**, not an admitted runtime capability. Use source/revision/license checks, adversarial fixtures, and the smallest task-relevant subset. Never infer permission to execute or copy software from catalog membership.
