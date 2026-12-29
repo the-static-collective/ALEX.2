@@ -1,0 +1,84 @@
+name: ALEX FIELDWORK-002 gates
+on:
+  push:
+    branches: [experiment/fieldwork-001]
+  pull_request:
+    paths:
+      - 'tools/fieldwork-gates.py'
+      - '.github/workflows/fieldwork-gates.yml'
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: the-static-collective/LOADOUT
+          ref: c0af9aed6d2f55ca7a2790ec1d180ecc69ee5fc7
+          path: .fieldwork-loadout
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: the-static-collective/free-graph
+          ref: 5164ecd36e2456e360daa28c659d5d75d241aa39
+          path: .fieldwork-free-graph
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 52c678767017c170506ce1895d3a610b6ef115b4
+          path: .fieldwork-far-side
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: c26620efc3c601eb0686825e1cfcbe1f1951f49e
+          path: .fieldwork-binocular
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt jsonschema
+      - name: Actual scoped Crucible runtime profiles
+        run: |
+          python tools/run_derivation_profile.py
+          python tools/run_loadout_handshake_profile.py
+      - name: Exact registered Chronobody controls
+        env:
+          ALEX_FAR_SIDE_BODY_ROOT: ${{ github.workspace }}/.fieldwork-far-side
+          ALEX_BINOCULAR_BODY_ROOT: ${{ github.workspace }}/.fieldwork-binocular
+        run: python -m unittest discover -s tests -p test_chronobody_incubating_integration.py -v
+      - name: Bounded public capture (separate occurrence)
+        run: node tools/fieldwork-001.mjs --capture "$RUNNER_TEMP/fieldwork-gates-tape.json"
+      - name: Real LOADOUT compile and ALEX receiving gate
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.fieldwork-loadout/src
+        run: python tools/fieldwork-gates.py bind "$RUNNER_TEMP/fieldwork-gates-tape.json" fieldwork-bind.json
+      - name: Network namespace isolated replay
+        run: |
+          sudo unshare --net -- "$(command -v node)" tools/fieldwork-001.mjs --replay "$RUNNER_TEMP/fieldwork-gates-tape.json" > fieldwork-receipt.json
+      - name: Schema checks and Chronobody fieldwork routing boundary
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.fieldwork-loadout/src
+        run: python tools/fieldwork-gates.py validate "$RUNNER_TEMP/fieldwork-gates-tape.json" fieldwork-receipt.json fieldwork-bind.json fieldwork-gates.json "$RUNNER_TEMP/fieldwork-graph-draft.json"
+      - name: Owner Free Graph rehash and validate
+        run: |
+          python .fieldwork-free-graph/scripts/fg.py rehash "$RUNNER_TEMP/fieldwork-graph-draft.json" --stamp --output fieldwork-graph.json
+          python .fieldwork-free-graph/scripts/fg.py validate fieldwork-graph.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fieldwork-002-bounded-receipts
+          path: |
+            fieldwork-receipt.json
+            fieldwork-bind.json
+            fieldwork-gates.json
+            fieldwork-graph.json
+          retention-days: 14
+      - name: Discard raw local cassette
+        if: always()
+        run: rm -f "$RUNNER_TEMP/fieldwork-gates-tape.json" "$RUNNER_TEMP/fieldwork-graph-draft.json"
