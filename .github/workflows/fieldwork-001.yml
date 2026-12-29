@@ -1,0 +1,37 @@
+name: ALEX FIELDWORK-001
+on:
+  push:
+    branches: [experiment/fieldwork-001]
+  pull_request:
+    paths:
+      - 'tools/fieldwork-001.mjs'
+      - 'test/fieldwork-001.test.mjs'
+      - '.github/workflows/fieldwork-001.yml'
+permissions:
+  contents: read
+jobs:
+  fieldwork:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Offline regression controls
+        run: node --test test/fieldwork-001.test.mjs
+      - name: Bounded anonymous public capture
+        run: node tools/fieldwork-001.mjs --capture "$RUNNER_TEMP/fieldwork-tape.json"
+      - name: Second-process offline replay and remove-one
+        run: node tools/fieldwork-001.mjs --replay "$RUNNER_TEMP/fieldwork-tape.json" > fieldwork-receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fieldwork-001-receipt
+          path: fieldwork-receipt.json
+          retention-days: 14
+      - name: Require positive replay
+        run: node -e "const r=require('./fieldwork-receipt.json'); console.log(JSON.stringify({disposition:r.disposition,replay:r.replay,requests:r.request_count,leads:r.search_observation.result_count,removeOne:r.counterfactual_replay.consequence_class})); if(r.disposition!=='LEAD_REPLAY_PROVED')process.exit(1)"
+      - name: Discard raw local cassette
+        if: always()
+        run: rm -f "$RUNNER_TEMP/fieldwork-tape.json"
